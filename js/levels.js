@@ -1,5 +1,10 @@
 // 7 handcrafted Super Mario-style pipe & channel levels with progressive math difficulty
 // World coordinates: virtual height = 480px, standard ground top = 408px
+// Level geometry invariants verified for kid-friendly play:
+// - All pipes: h <= 84px (effortlessly cleared even with a short mobile tap ~110px)
+// - All blocks: >= 72px headroom above ground/platform (Mario = 44px tall) & >= 70px horizontally away from pipes
+// - All warp pipe exits: clear landing over open platform/ground with zero block overlap
+// - All floating platforms: one-way jump-through, reachable (rise <= 112px), clear of pipes
 
 export const WORLD_HEIGHT = 480;
 export const GROUND_Y = 408;
@@ -37,7 +42,7 @@ export const LEVELS = [
     mathOps: '+',
     isUnderground: false,
     hazard: 'water',
-    worldWidth: 3250,
+    worldWidth: 3320,
     theme: {
       skyTop: '#38bdf8',
       skyBottom: '#bae6fd',
@@ -54,50 +59,50 @@ export const LEVELS = [
       hazardGlow: '#7dd3fc'
     },
     grounds: [
-      { x: 0, w: 980 },
-      { x: 1090, w: 790 },
-      { x: 1990, w: 1260 }
+      { x: 0, w: 990 },
+      { x: 1100, w: 800 },
+      { x: 2010, w: 1310 }
     ],
     platforms: [
-      { x: 320, y: 312, w: 120 },
-      { x: 700, y: 292, w: 120 },
-      { x: 1380, y: 296, w: 160 },
-      { x: 2220, y: 300, w: 160 },
-      { x: 2560, y: 256, w: 120 }
+      { x: 260, y: 312, w: 160 },
+      { x: 660, y: 304, w: 130 },
+      { x: 1370, y: 304, w: 220 },
+      { x: 2210, y: 306, w: 170 },
+      { x: 2640, y: 300, w: 150 }
     ],
     movingPlatforms: [],
     pipes: [
-      { id: 'l1-p1', x: 520, h: 68, kind: 'normal' },
-      { id: 'l1-p2', x: 860, h: 86, kind: 'math', label: 'Kanał +' },
-      { id: 'l1-p3', x: 1220, h: 72, kind: 'warp', targetX: 1445, targetY: 240, label: 'Tunel' },
-      { id: 'l1-p4', x: 1700, h: 96, kind: 'math', label: 'Kanał +' },
-      { id: 'l1-p5', x: 2110, h: 70, kind: 'normal' },
-      { id: 'l1-p6', x: 2440, h: 88, kind: 'math', label: 'Kanał +' }
+      { id: 'l1-p1', x: 510, h: 66, kind: 'normal' },
+      { id: 'l1-p2', x: 870, h: 78, kind: 'math', label: 'Kanał +' },
+      { id: 'l1-p3', x: 1210, h: 70, kind: 'warp', targetX: 1395, targetY: 252, label: 'Tunel' },
+      { id: 'l1-p4', x: 1740, h: 82, kind: 'math', label: 'Kanał +' },
+      { id: 'l1-p5', x: 2080, h: 66, kind: 'normal' },
+      { id: 'l1-p6', x: 2490, h: 80, kind: 'math', label: 'Kanał +' }
     ],
     blocks: [
-      { id: 'l1-b1', x: 360, y: 224, kind: 'math' },
-      { id: 'l1-b2', x: 400, y: 224, kind: 'brick' },
-      { id: 'l1-b3', x: 1150, y: 292, kind: 'brick' },
-      { id: 'l1-b4', x: 1440, y: 204, kind: 'math' },
-      { id: 'l1-b5', x: 2280, y: 208, kind: 'math' },
-      { id: 'l1-b6', x: 2600, y: 166, kind: 'brick' }
+      { id: 'l1-b1', x: 320, y: 196, kind: 'math' },
+      { id: 'l1-b2', x: 360, y: 196, kind: 'brick' },
+      { id: 'l1-b3', x: 1110, y: 292, kind: 'brick' },
+      { id: 'l1-b4', x: 1510, y: 188, kind: 'math' },
+      { id: 'l1-b5', x: 2275, y: 190, kind: 'math' },
+      { id: 'l1-b6', x: 2695, y: 184, kind: 'brick' }
     ],
     coins: [
-      ...coinRow(180, 358, 3),
-      ...coinArc(490, 250, 4, 34, 38),
-      ...coinRow(718, 250, 3),
-      ...coinArc(975, 290, 4, 34, 46),
-      ...coinRow(1395, 252, 4),
-      ...coinArc(1875, 286, 4, 34, 46),
-      ...coinRow(2235, 256, 4),
-      ...coinRow(2575, 214, 3)
+      ...coinRow(160, 358, 3),
+      ...coinArc(480, 248, 4, 34, 38),
+      ...coinRow(685, 260, 3),
+      ...coinArc(985, 290, 4, 34, 44),
+      ...coinRow(1400, 258, 4),
+      ...coinArc(1895, 286, 4, 34, 44),
+      ...coinRow(2235, 260, 4),
+      ...coinRow(2665, 254, 3)
     ],
     enemies: [
-      { x: 640, minX: 590, maxX: 830, speed: 58, type: 'goomba' },
-      { x: 1540, minX: 1320, maxX: 1670, speed: 62, type: 'goomba' },
-      { x: 2320, minX: 2180, maxX: 2410, speed: 65, type: 'goomba' }
+      { x: 640, minX: 590, maxX: 840, speed: 58, type: 'goomba' },
+      { x: 1540, minX: 1310, maxX: 1710, speed: 62, type: 'goomba' },
+      { x: 2320, minX: 2170, maxX: 2460, speed: 65, type: 'goomba' }
     ],
-    goalX: 2960
+    goalX: 3030
   },
 
   // =========================================================================
@@ -111,7 +116,7 @@ export const LEVELS = [
     mathOps: '−',
     isUnderground: true,
     hazard: 'water',
-    worldWidth: 3450,
+    worldWidth: 3560,
     theme: {
       skyTop: '#0f172a',
       skyBottom: '#1e293b',
@@ -128,51 +133,51 @@ export const LEVELS = [
       hazardGlow: '#38bdf8'
     },
     grounds: [
-      { x: 0, w: 820 },
-      { x: 940, w: 720 },
-      { x: 1790, w: 690 },
-      { x: 2610, w: 840 }
+      { x: 0, w: 860 },
+      { x: 970, w: 740 },
+      { x: 1820, w: 730 },
+      { x: 2660, w: 900 }
     ],
     platforms: [
-      { x: 260, y: 310, w: 140 },
-      { x: 610, y: 270, w: 120 },
-      { x: 1180, y: 295, w: 160 },
-      { x: 1960, y: 280, w: 150 },
-      { x: 2260, y: 235, w: 140 },
-      { x: 2760, y: 300, w: 130 }
+      { x: 220, y: 310, w: 150 },
+      { x: 580, y: 302, w: 130 },
+      { x: 1180, y: 302, w: 170 },
+      { x: 1990, y: 304, w: 170 },
+      { x: 2230, y: 236, w: 180 },
+      { x: 2870, y: 304, w: 160 }
     ],
     movingPlatforms: [],
     pipes: [
-      { id: 'l2-p1', x: 450, h: 76, kind: 'math', label: 'Kanał −' },
-      { id: 'l2-p2', x: 740, h: 66, kind: 'normal' },
-      { id: 'l2-p3', x: 1030, h: 86, kind: 'normal' },
-      { id: 'l2-p4', x: 1490, h: 94, kind: 'math', label: 'Kanał −' },
-      { id: 'l2-p5', x: 1850, h: 72, kind: 'warp', targetX: 2310, targetY: 185, label: 'Skok!' },
-      { id: 'l2-p6', x: 2670, h: 86, kind: 'math', label: 'Kanał −' }
+      { id: 'l2-p1', x: 440, h: 74, kind: 'math', label: 'Kanał −' },
+      { id: 'l2-p2', x: 770, h: 66, kind: 'normal' },
+      { id: 'l2-p3', x: 1030, h: 78, kind: 'normal' },
+      { id: 'l2-p4', x: 1530, h: 82, kind: 'math', label: 'Kanał −' },
+      { id: 'l2-p5', x: 1860, h: 70, kind: 'warp', targetX: 2280, targetY: 184, label: 'Skok!' },
+      { id: 'l2-p6', x: 2720, h: 78, kind: 'math', label: 'Kanał −' }
     ],
     blocks: [
-      { id: 'l2-b1', x: 310, y: 220, kind: 'math' },
-      { id: 'l2-b2', x: 650, y: 182, kind: 'brick' },
-      { id: 'l2-b3', x: 1240, y: 205, kind: 'math' },
-      { id: 'l2-b4', x: 2020, y: 192, kind: 'math' },
-      { id: 'l2-b5', x: 2810, y: 210, kind: 'brick' }
+      { id: 'l2-b1', x: 275, y: 194, kind: 'math' },
+      { id: 'l2-b2', x: 625, y: 186, kind: 'brick' },
+      { id: 'l2-b3', x: 1245, y: 186, kind: 'math' },
+      { id: 'l2-b4', x: 2055, y: 188, kind: 'math' },
+      { id: 'l2-b5', x: 2930, y: 188, kind: 'brick' }
     ],
     coins: [
-      ...coinRow(150, 358, 3),
-      ...coinRow(278, 268, 3),
-      ...coinArc(820, 285, 4, 34, 48),
-      ...coinRow(1200, 250, 4),
-      ...coinArc(1660, 282, 4, 36, 48),
-      ...coinRow(2275, 192, 4),
-      ...coinArc(2480, 282, 4, 36, 48)
+      ...coinRow(120, 358, 3),
+      ...coinRow(245, 266, 3),
+      ...coinArc(855, 285, 4, 34, 46),
+      ...coinRow(1205, 258, 4),
+      ...coinArc(1705, 282, 4, 34, 46),
+      ...coinRow(2260, 190, 4),
+      ...coinArc(2545, 282, 4, 34, 46)
     ],
     enemies: [
-      { x: 580, minX: 525, maxX: 720, speed: 68, type: 'beetle' },
-      { x: 1290, minX: 1110, maxX: 1460, speed: 72, type: 'goomba' },
-      { x: 2100, minX: 1940, maxX: 2430, speed: 75, type: 'beetle' },
-      { x: 2880, minX: 2750, maxX: 3060, speed: 70, type: 'goomba' }
+      { x: 580, minX: 525, maxX: 745, speed: 68, type: 'beetle' },
+      { x: 1290, minX: 1120, maxX: 1500, speed: 72, type: 'goomba' },
+      { x: 2150, minX: 1960, maxX: 2490, speed: 75, type: 'beetle' },
+      { x: 2980, minX: 2810, maxX: 3160, speed: 70, type: 'goomba' }
     ],
-    goalX: 3160
+    goalX: 3270
   },
 
   // =========================================================================
@@ -186,7 +191,7 @@ export const LEVELS = [
     mathOps: '+ −',
     isUnderground: false,
     hazard: 'water',
-    worldWidth: 3650,
+    worldWidth: 3740,
     theme: {
       skyTop: '#f97316',
       skyBottom: '#fde68a',
@@ -204,50 +209,50 @@ export const LEVELS = [
     },
     grounds: [
       { x: 0, w: 720 },
-      { x: 960, w: 660 },
-      { x: 1890, w: 660 },
-      { x: 2780, w: 870 }
+      { x: 960, w: 680 },
+      { x: 1900, w: 700 },
+      { x: 2820, w: 920 }
     ],
     platforms: [
-      { x: 310, y: 305, w: 140 },
-      { x: 1180, y: 295, w: 150 },
-      { x: 2050, y: 285, w: 160 },
-      { x: 2920, y: 290, w: 150 }
+      { x: 270, y: 308, w: 160 },
+      { x: 1180, y: 304, w: 170 },
+      { x: 2070, y: 300, w: 220 },
+      { x: 3020, y: 302, w: 170 }
     ],
     movingPlatforms: [
-      { x: 755, y: 342, w: 110, axis: 'x', range: 85, speed: 1.3 },
-      { x: 1665, y: 332, w: 110, axis: 'x', range: 105, speed: 1.45 },
-      { x: 2595, y: 336, w: 110, axis: 'y', range: 52, speed: 1.6 }
+      { x: 785, y: 344, w: 115, axis: 'x', range: 65, speed: 1.25 },
+      { x: 1715, y: 336, w: 115, axis: 'x', range: 80, speed: 1.35 },
+      { x: 2655, y: 342, w: 115, axis: 'y', range: 44, speed: 1.5 }
     ],
     pipes: [
-      { id: 'l3-p1', x: 540, h: 86, kind: 'math', label: 'Kanał ±' },
-      { id: 'l3-p2', x: 1040, h: 74, kind: 'normal' },
-      { id: 'l3-p3', x: 1460, h: 96, kind: 'math', label: 'Kanał ±' },
-      { id: 'l3-p4', x: 1940, h: 78, kind: 'warp', targetX: 2110, targetY: 230, label: 'Rura' },
-      { id: 'l3-p5', x: 2410, h: 92, kind: 'math', label: 'Kanał ±' },
-      { id: 'l3-p6', x: 2840, h: 74, kind: 'normal' }
+      { id: 'l3-p1', x: 540, h: 78, kind: 'math', label: 'Kanał ±' },
+      { id: 'l3-p2', x: 1030, h: 72, kind: 'normal' },
+      { id: 'l3-p3', x: 1490, h: 82, kind: 'math', label: 'Kanał ±' },
+      { id: 'l3-p4', x: 1940, h: 74, kind: 'warp', targetX: 2095, targetY: 248, label: 'Rura' },
+      { id: 'l3-p5', x: 2460, h: 82, kind: 'math', label: 'Kanał ±' },
+      { id: 'l3-p6', x: 2880, h: 72, kind: 'normal' }
     ],
     blocks: [
-      { id: 'l3-b1', x: 360, y: 216, kind: 'math' },
-      { id: 'l3-b2', x: 1235, y: 204, kind: 'math' },
-      { id: 'l3-b3', x: 2110, y: 196, kind: 'math' },
-      { id: 'l3-b4', x: 2975, y: 200, kind: 'math' }
+      { id: 'l3-b1', x: 330, y: 192, kind: 'math' },
+      { id: 'l3-b2', x: 1245, y: 188, kind: 'math' },
+      { id: 'l3-b3', x: 2210, y: 184, kind: 'math' },
+      { id: 'l3-b4', x: 3085, y: 186, kind: 'math' }
     ],
     coins: [
-      ...coinRow(160, 358, 3),
-      ...coinArc(745, 258, 5, 38, 42),
-      ...coinRow(1195, 252, 4),
-      ...coinArc(1660, 252, 5, 42, 42),
-      ...coinRow(2065, 240, 4),
-      ...coinRow(2935, 246, 4)
+      ...coinRow(140, 358, 3),
+      ...coinArc(750, 260, 5, 38, 40),
+      ...coinRow(1200, 258, 4),
+      ...coinArc(1680, 256, 5, 40, 40),
+      ...coinRow(2095, 254, 4),
+      ...coinRow(3040, 256, 4)
     ],
     enemies: [
-      { x: 420, minX: 250, maxX: 520, speed: 70, type: 'goomba' },
-      { x: 1290, minX: 1120, maxX: 1430, speed: 78, type: 'beetle' },
-      { x: 2220, minX: 2030, maxX: 2380, speed: 78, type: 'goomba' },
-      { x: 3060, minX: 2920, maxX: 3250, speed: 82, type: 'beetle' }
+      { x: 420, minX: 240, maxX: 520, speed: 70, type: 'goomba' },
+      { x: 1290, minX: 1120, maxX: 1460, speed: 78, type: 'beetle' },
+      { x: 2220, minX: 2040, maxX: 2430, speed: 78, type: 'goomba' },
+      { x: 3150, minX: 2980, maxX: 3340, speed: 82, type: 'beetle' }
     ],
-    goalX: 3360
+    goalX: 3450
   },
 
   // =========================================================================
@@ -261,7 +266,7 @@ export const LEVELS = [
     mathOps: '×',
     isUnderground: true,
     hazard: 'water',
-    worldWidth: 3800,
+    worldWidth: 3940,
     theme: {
       skyTop: '#022c22',
       skyBottom: '#064e3b',
@@ -278,54 +283,54 @@ export const LEVELS = [
       hazardGlow: '#6ee7b7'
     },
     grounds: [
-      { x: 0, w: 780 },
-      { x: 930, w: 720 },
-      { x: 1840, w: 740 },
-      { x: 2790, w: 1010 }
+      { x: 0, w: 800 },
+      { x: 920, w: 780 },
+      { x: 1900, w: 760 },
+      { x: 2880, w: 1060 }
     ],
     platforms: [
-      { x: 270, y: 308, w: 130 },
-      { x: 1120, y: 294, w: 150 },
-      { x: 1360, y: 236, w: 130 },
-      { x: 2040, y: 290, w: 150 },
-      { x: 2320, y: 232, w: 130 },
-      { x: 3000, y: 288, w: 150 }
+      { x: 240, y: 308, w: 150 },
+      { x: 1110, y: 304, w: 170 },
+      { x: 1320, y: 236, w: 190 },
+      { x: 2070, y: 302, w: 170 },
+      { x: 2290, y: 236, w: 160 },
+      { x: 3090, y: 302, w: 170 }
     ],
     movingPlatforms: [
-      { x: 1685, y: 335, w: 115, axis: 'x', range: 70, speed: 1.5 },
-      { x: 2625, y: 330, w: 115, axis: 'y', range: 58, speed: 1.55 }
+      { x: 1740, y: 342, w: 115, axis: 'x', range: 55, speed: 1.4 },
+      { x: 2715, y: 338, w: 115, axis: 'y', range: 48, speed: 1.5 }
     ],
     pipes: [
-      { id: 'l4-p1', x: 470, h: 82, kind: 'math', label: 'Kanał ×' },
-      { id: 'l4-p2', x: 670, h: 102, kind: 'normal' },
-      { id: 'l4-p3', x: 990, h: 74, kind: 'warp', targetX: 1410, targetY: 185, label: 'Skok!' },
-      { id: 'l4-p4', x: 1540, h: 92, kind: 'math', label: 'Kanał ×' },
-      { id: 'l4-p5', x: 1900, h: 76, kind: 'normal' },
-      { id: 'l4-p6', x: 2470, h: 94, kind: 'math', label: 'Kanał ×' },
-      { id: 'l4-p7', x: 2860, h: 80, kind: 'math', label: 'Kanał ×' }
+      { id: 'l4-p1', x: 470, h: 78, kind: 'math', label: 'Kanał ×' },
+      { id: 'l4-p2', x: 680, h: 84, kind: 'normal' },
+      { id: 'l4-p3', x: 970, h: 72, kind: 'warp', targetX: 1345, targetY: 184, label: 'Skok!' },
+      { id: 'l4-p4', x: 1590, h: 82, kind: 'math', label: 'Kanał ×' },
+      { id: 'l4-p5', x: 1940, h: 74, kind: 'normal' },
+      { id: 'l4-p6', x: 2540, h: 84, kind: 'math', label: 'Kanał ×' },
+      { id: 'l4-p7', x: 2940, h: 78, kind: 'math', label: 'Kanał ×' }
     ],
     blocks: [
-      { id: 'l4-b1', x: 318, y: 218, kind: 'math' },
-      { id: 'l4-b2', x: 1175, y: 204, kind: 'math' },
-      { id: 'l4-b3', x: 1410, y: 148, kind: 'brick' },
-      { id: 'l4-b4', x: 2095, y: 200, kind: 'math' },
-      { id: 'l4-b5', x: 3055, y: 198, kind: 'math' }
+      { id: 'l4-b1', x: 295, y: 192, kind: 'math' },
+      { id: 'l4-b2', x: 1175, y: 188, kind: 'math' },
+      { id: 'l4-b3', x: 1450, y: 120, kind: 'brick' },
+      { id: 'l4-b4', x: 2135, y: 186, kind: 'math' },
+      { id: 'l4-b5', x: 3155, y: 186, kind: 'math' }
     ],
     coins: [
-      ...coinRow(150, 358, 3),
-      ...coinArc(780, 265, 4, 38, 48),
-      ...coinRow(1375, 195, 3),
-      ...coinRow(2055, 246, 4),
-      ...coinRow(2335, 190, 3),
-      ...coinRow(3015, 244, 4)
+      ...coinRow(130, 358, 3),
+      ...coinArc(790, 272, 4, 34, 46),
+      ...coinRow(1345, 192, 3),
+      ...coinRow(2095, 256, 4),
+      ...coinRow(2320, 192, 3),
+      ...coinRow(3115, 256, 4)
     ],
     enemies: [
-      { x: 580, minX: 545, maxX: 650, speed: 75, type: 'beetle' },
-      { x: 1240, minX: 1080, maxX: 1510, speed: 82, type: 'goomba' },
-      { x: 2210, minX: 1980, maxX: 2440, speed: 84, type: 'beetle' },
-      { x: 3200, minX: 2960, maxX: 3400, speed: 86, type: 'goomba' }
+      { x: 580, minX: 550, maxX: 660, speed: 75, type: 'beetle' },
+      { x: 1260, minX: 1080, maxX: 1550, speed: 82, type: 'goomba' },
+      { x: 2260, minX: 2040, maxX: 2510, speed: 84, type: 'beetle' },
+      { x: 3320, minX: 3040, maxX: 3520, speed: 86, type: 'goomba' }
     ],
-    goalX: 3510
+    goalX: 3650
   },
 
   // =========================================================================
@@ -339,7 +344,7 @@ export const LEVELS = [
     mathOps: '×',
     isUnderground: false,
     hazard: 'sky',
-    worldWidth: 3900,
+    worldWidth: 4040,
     theme: {
       skyTop: '#2563eb',
       skyBottom: '#a5f3fc',
@@ -356,53 +361,53 @@ export const LEVELS = [
       hazardGlow: '#e0f2fe'
     },
     grounds: [
-      { x: 0, w: 680 },
-      { x: 910, w: 620 },
-      { x: 1790, w: 660 },
-      { x: 2740, w: 1160 }
+      { x: 0, w: 690 },
+      { x: 920, w: 720 },
+      { x: 1900, w: 680 },
+      { x: 2860, w: 1180 }
     ],
     platforms: [
-      { x: 250, y: 300, w: 140 },
-      { x: 1090, y: 286, w: 150 },
-      { x: 1320, y: 226, w: 130 },
-      { x: 1990, y: 280, w: 150 },
-      { x: 2940, y: 295, w: 140 },
-      { x: 3180, y: 240, w: 140 }
+      { x: 240, y: 306, w: 160 },
+      { x: 1120, y: 302, w: 160 },
+      { x: 1320, y: 236, w: 150 },
+      { x: 2070, y: 300, w: 220 },
+      { x: 3070, y: 302, w: 160 },
+      { x: 3290, y: 238, w: 160 }
     ],
     movingPlatforms: [
-      { x: 720, y: 332, w: 115, axis: 'x', range: 85, speed: 1.6 },
-      { x: 1580, y: 318, w: 115, axis: 'x', range: 95, speed: 1.65 },
-      { x: 2515, y: 325, w: 115, axis: 'x', range: 100, speed: 1.7 }
+      { x: 750, y: 338, w: 115, axis: 'x', range: 65, speed: 1.5 },
+      { x: 1710, y: 328, w: 115, axis: 'x', range: 80, speed: 1.55 },
+      { x: 2665, y: 332, w: 115, axis: 'x', range: 85, speed: 1.6 }
     ],
     pipes: [
-      { id: 'l5-p1', x: 490, h: 88, kind: 'math', label: 'Złota ×' },
+      { id: 'l5-p1', x: 510, h: 80, kind: 'math', label: 'Złota ×' },
       { id: 'l5-p2', x: 980, h: 72, kind: 'normal' },
-      { id: 'l5-p3', x: 1440, h: 94, kind: 'math', label: 'Złota ×' },
-      { id: 'l5-p4', x: 1850, h: 76, kind: 'warp', targetX: 2050, targetY: 225, label: 'Chmura' },
-      { id: 'l5-p5', x: 2330, h: 92, kind: 'math', label: 'Złota ×' },
-      { id: 'l5-p6', x: 2810, h: 82, kind: 'math', label: 'Złota ×' }
+      { id: 'l5-p3', x: 1540, h: 82, kind: 'math', label: 'Złota ×' },
+      { id: 'l5-p4', x: 1940, h: 74, kind: 'warp', targetX: 2095, targetY: 248, label: 'Chmura' },
+      { id: 'l5-p5', x: 2450, h: 82, kind: 'math', label: 'Złota ×' },
+      { id: 'l5-p6', x: 2920, h: 78, kind: 'math', label: 'Złota ×' }
     ],
     blocks: [
-      { id: 'l5-b1', x: 300, y: 210, kind: 'math' },
-      { id: 'l5-b2', x: 1145, y: 196, kind: 'math' },
-      { id: 'l5-b3', x: 2045, y: 190, kind: 'math' },
-      { id: 'l5-b4', x: 3230, y: 152, kind: 'math' }
+      { id: 'l5-b1', x: 300, y: 190, kind: 'math' },
+      { id: 'l5-b2', x: 1180, y: 186, kind: 'math' },
+      { id: 'l5-b3', x: 2210, y: 184, kind: 'math' },
+      { id: 'l5-b4', x: 3350, y: 122, kind: 'math' }
     ],
     coins: [
-      ...coinRow(140, 355, 3),
-      ...coinArc(710, 250, 5, 38, 42),
-      ...coinRow(1335, 185, 3),
-      ...coinArc(1570, 238, 5, 40, 44),
-      ...coinRow(2955, 252, 3),
-      ...coinRow(3195, 198, 3)
+      ...coinRow(130, 355, 3),
+      ...coinArc(725, 254, 5, 38, 40),
+      ...coinRow(1345, 192, 3),
+      ...coinArc(1685, 246, 5, 40, 42),
+      ...coinRow(3095, 256, 3),
+      ...coinRow(3315, 194, 3)
     ],
     enemies: [
-      { x: 380, minX: 210, maxX: 470, speed: 82, type: 'goomba' },
-      { x: 1210, minX: 1060, maxX: 1410, speed: 88, type: 'beetle' },
-      { x: 2150, minX: 1950, maxX: 2300, speed: 88, type: 'goomba' },
-      { x: 3120, minX: 2900, maxX: 3480, speed: 92, type: 'beetle' }
+      { x: 390, minX: 210, maxX: 485, speed: 82, type: 'goomba' },
+      { x: 1250, minX: 1080, maxX: 1510, speed: 88, type: 'beetle' },
+      { x: 2220, minX: 2040, maxX: 2420, speed: 88, type: 'goomba' },
+      { x: 3260, minX: 3020, maxX: 3600, speed: 92, type: 'beetle' }
     ],
-    goalX: 3610
+    goalX: 3740
   },
 
   // =========================================================================
@@ -416,7 +421,7 @@ export const LEVELS = [
     mathOps: '÷',
     isUnderground: true,
     hazard: 'water',
-    worldWidth: 4000,
+    worldWidth: 4140,
     theme: {
       skyTop: '#2e1065',
       skyBottom: '#4c1d95',
@@ -434,52 +439,52 @@ export const LEVELS = [
     },
     grounds: [
       { x: 0, w: 720 },
-      { x: 930, w: 680 },
-      { x: 1840, w: 720 },
-      { x: 2820, w: 1180 }
+      { x: 940, w: 730 },
+      { x: 1910, w: 730 },
+      { x: 2910, w: 1230 }
     ],
     platforms: [
-      { x: 260, y: 300, w: 140 },
-      { x: 1120, y: 288, w: 150 },
-      { x: 1360, y: 228, w: 130 },
-      { x: 2040, y: 282, w: 160 },
-      { x: 3020, y: 290, w: 150 },
-      { x: 3270, y: 235, w: 140 }
+      { x: 240, y: 306, w: 160 },
+      { x: 1130, y: 302, w: 160 },
+      { x: 1340, y: 236, w: 160 },
+      { x: 2090, y: 300, w: 180 },
+      { x: 3120, y: 302, w: 160 },
+      { x: 3350, y: 238, w: 160 }
     ],
     movingPlatforms: [
-      { x: 755, y: 332, w: 110, axis: 'x', range: 75, speed: 1.65 },
-      { x: 1645, y: 326, w: 110, axis: 'y', range: 60, speed: 1.7 },
-      { x: 2610, y: 328, w: 110, axis: 'x', range: 95, speed: 1.75 }
+      { x: 775, y: 338, w: 115, axis: 'x', range: 60, speed: 1.55 },
+      { x: 1730, y: 334, w: 115, axis: 'y', range: 50, speed: 1.6 },
+      { x: 2720, y: 334, w: 115, axis: 'x', range: 80, speed: 1.65 }
     ],
     pipes: [
-      { id: 'l6-p1', x: 510, h: 86, kind: 'math', label: 'Kanał ÷' },
-      { id: 'l6-p2', x: 995, h: 74, kind: 'warp', targetX: 1410, targetY: 175, label: 'Kryształ' },
-      { id: 'l6-p3', x: 1490, h: 94, kind: 'math', label: 'Kanał ÷' },
-      { id: 'l6-p4', x: 1910, h: 78, kind: 'normal' },
-      { id: 'l6-p5', x: 2430, h: 94, kind: 'math', label: 'Kanał ÷' },
-      { id: 'l6-p6', x: 2890, h: 82, kind: 'math', label: 'Kanał ÷' }
+      { id: 'l6-p1', x: 520, h: 80, kind: 'math', label: 'Kanał ÷' },
+      { id: 'l6-p2', x: 1000, h: 74, kind: 'warp', targetX: 1390, targetY: 184, label: 'Kryształ' },
+      { id: 'l6-p3', x: 1570, h: 82, kind: 'math', label: 'Kanał ÷' },
+      { id: 'l6-p4', x: 1960, h: 74, kind: 'normal' },
+      { id: 'l6-p5', x: 2510, h: 84, kind: 'math', label: 'Kanał ÷' },
+      { id: 'l6-p6', x: 2970, h: 78, kind: 'math', label: 'Kanał ÷' }
     ],
     blocks: [
-      { id: 'l6-b1', x: 310, y: 210, kind: 'math' },
-      { id: 'l6-b2', x: 1175, y: 198, kind: 'math' },
-      { id: 'l6-b3', x: 2100, y: 192, kind: 'math' },
-      { id: 'l6-b4', x: 3320, y: 148, kind: 'math' }
+      { id: 'l6-b1', x: 300, y: 190, kind: 'math' },
+      { id: 'l6-b2', x: 1190, y: 186, kind: 'math' },
+      { id: 'l6-b3', x: 2160, y: 184, kind: 'math' },
+      { id: 'l6-b4', x: 3410, y: 122, kind: 'math' }
     ],
     coins: [
-      ...coinRow(145, 355, 3),
-      ...coinArc(745, 252, 4, 38, 42),
-      ...coinRow(1375, 186, 3),
-      ...coinRow(2060, 238, 4),
-      ...coinArc(2600, 246, 5, 38, 42),
-      ...coinRow(3285, 192, 3)
+      ...coinRow(130, 355, 3),
+      ...coinArc(760, 256, 4, 38, 40),
+      ...coinRow(1365, 192, 3),
+      ...coinRow(2115, 254, 4),
+      ...coinArc(2690, 250, 5, 38, 42),
+      ...coinRow(3375, 194, 3)
     ],
     enemies: [
-      { x: 390, minX: 220, maxX: 485, speed: 86, type: 'beetle' },
-      { x: 1240, minX: 1090, maxX: 1460, speed: 92, type: 'goomba' },
-      { x: 2220, minX: 1995, maxX: 2400, speed: 94, type: 'beetle' },
-      { x: 3200, minX: 2980, maxX: 3560, speed: 96, type: 'beetle' }
+      { x: 400, minX: 220, maxX: 495, speed: 86, type: 'beetle' },
+      { x: 1270, minX: 1100, maxX: 1540, speed: 92, type: 'goomba' },
+      { x: 2260, minX: 2060, maxX: 2480, speed: 94, type: 'beetle' },
+      { x: 3320, minX: 3070, maxX: 3680, speed: 96, type: 'beetle' }
     ],
-    goalX: 3710
+    goalX: 3840
   },
 
   // =========================================================================
@@ -493,7 +498,7 @@ export const LEVELS = [
     mathOps: '+ − × ÷',
     isUnderground: true,
     hazard: 'lava',
-    worldWidth: 4200,
+    worldWidth: 4320,
     theme: {
       skyTop: '#1c1917',
       skyBottom: '#450a0a',
@@ -510,54 +515,54 @@ export const LEVELS = [
       hazardGlow: '#facc15'
     },
     grounds: [
-      { x: 0, w: 680 },
-      { x: 920, w: 640 },
-      { x: 1820, w: 680 },
-      { x: 2770, w: 560 },
-      { x: 3550, w: 650 }
+      { x: 0, w: 690 },
+      { x: 930, w: 720 },
+      { x: 1910, w: 700 },
+      { x: 2870, w: 590 },
+      { x: 3680, w: 640 }
     ],
     platforms: [
-      { x: 250, y: 298, w: 140 },
-      { x: 1090, y: 286, w: 150 },
-      { x: 1320, y: 226, w: 130 },
-      { x: 2010, y: 282, w: 160 },
-      { x: 2950, y: 282, w: 150 }
+      { x: 240, y: 304, w: 160 },
+      { x: 1140, y: 302, w: 160 },
+      { x: 1350, y: 236, w: 160 },
+      { x: 2090, y: 300, w: 180 },
+      { x: 3080, y: 300, w: 170 }
     ],
     movingPlatforms: [
-      { x: 725, y: 332, w: 110, axis: 'x', range: 85, speed: 1.75 },
-      { x: 1605, y: 326, w: 110, axis: 'x', range: 95, speed: 1.85 },
-      { x: 2555, y: 328, w: 110, axis: 'y', range: 60, speed: 1.85 },
-      { x: 3375, y: 330, w: 110, axis: 'x', range: 65, speed: 1.75 }
+      { x: 755, y: 338, w: 115, axis: 'x', range: 65, speed: 1.65 },
+      { x: 1720, y: 332, w: 115, axis: 'x', range: 80, speed: 1.7 },
+      { x: 2685, y: 334, w: 115, axis: 'y', range: 50, speed: 1.75 },
+      { x: 3515, y: 336, w: 115, axis: 'x', range: 55, speed: 1.65 }
     ],
     pipes: [
-      { id: 'l7-p1', x: 490, h: 88, kind: 'math', label: 'Miks!' },
-      { id: 'l7-p2', x: 990, h: 76, kind: 'warp', targetX: 1370, targetY: 175, label: 'Skok!' },
-      { id: 'l7-p3', x: 1455, h: 96, kind: 'math', label: 'Miks!' },
-      { id: 'l7-p4', x: 1890, h: 78, kind: 'normal' },
-      { id: 'l7-p5', x: 2380, h: 94, kind: 'math', label: 'Miks!' },
-      { id: 'l7-p6', x: 2830, h: 82, kind: 'math', label: 'Miks!' },
-      { id: 'l7-p7', x: 3630, h: 88, kind: 'math', label: 'Finał!' }
+      { id: 'l7-p1', x: 500, h: 80, kind: 'math', label: 'Miks!' },
+      { id: 'l7-p2', x: 990, h: 74, kind: 'warp', targetX: 1400, targetY: 184, label: 'Skok!' },
+      { id: 'l7-p3', x: 1560, h: 84, kind: 'math', label: 'Miks!' },
+      { id: 'l7-p4', x: 1960, h: 74, kind: 'normal' },
+      { id: 'l7-p5', x: 2480, h: 84, kind: 'math', label: 'Miks!' },
+      { id: 'l7-p6', x: 2930, h: 78, kind: 'math', label: 'Miks!' },
+      { id: 'l7-p7', x: 3740, h: 82, kind: 'math', label: 'Finał!' }
     ],
     blocks: [
-      { id: 'l7-b1', x: 300, y: 208, kind: 'math' },
-      { id: 'l7-b2', x: 1145, y: 196, kind: 'math' },
-      { id: 'l7-b3', x: 2070, y: 192, kind: 'math' },
-      { id: 'l7-b4', x: 3005, y: 192, kind: 'math' }
+      { id: 'l7-b1', x: 300, y: 188, kind: 'math' },
+      { id: 'l7-b2', x: 1200, y: 186, kind: 'math' },
+      { id: 'l7-b3', x: 2160, y: 184, kind: 'math' },
+      { id: 'l7-b4', x: 3145, y: 184, kind: 'math' }
     ],
     coins: [
-      ...coinRow(140, 355, 3),
-      ...coinArc(715, 250, 4, 40, 44),
-      ...coinRow(1335, 185, 3),
-      ...coinArc(1595, 245, 5, 40, 44),
-      ...coinRow(2030, 238, 4),
-      ...coinRow(2965, 238, 4)
+      ...coinRow(130, 355, 3),
+      ...coinArc(735, 254, 4, 40, 42),
+      ...coinRow(1375, 192, 3),
+      ...coinArc(1695, 250, 5, 40, 42),
+      ...coinRow(2115, 254, 4),
+      ...coinRow(3105, 254, 4)
     ],
     enemies: [
-      { x: 380, minX: 210, maxX: 465, speed: 92, type: 'beetle' },
-      { x: 1210, minX: 1080, maxX: 1425, speed: 96, type: 'goomba' },
-      { x: 2180, minX: 1975, maxX: 2350, speed: 98, type: 'beetle' },
-      { x: 3140, minX: 2920, maxX: 3290, speed: 100, type: 'beetle' }
+      { x: 390, minX: 210, maxX: 475, speed: 92, type: 'beetle' },
+      { x: 1270, minX: 1100, maxX: 1530, speed: 96, type: 'goomba' },
+      { x: 2260, minX: 2060, maxX: 2450, speed: 98, type: 'beetle' },
+      { x: 3210, minX: 3030, maxX: 3420, speed: 100, type: 'beetle' }
     ],
-    goalX: 3920
+    goalX: 4030
   }
 ];

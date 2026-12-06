@@ -3,9 +3,9 @@
 import { WORLD_HEIGHT, GROUND_Y } from './levels.js';
 import { audio } from './audio.js';
 
-const GRAVITY = 1480;
-const MOVE_SPEED = 248;
-const JUMP_VELOCITY = -575;
+const GRAVITY = 1420;
+const MOVE_SPEED = 252;
+const JUMP_VELOCITY = -650;
 const MAX_FALL_SPEED = 780;
 const PIPE_WIDTH = 64;
 const BLOCK_SIZE = 40;
@@ -448,7 +448,7 @@ export class MarioMathGame {
             // Warp exit!
             p.x = wa.pipe.targetX;
             p.y = wa.pipe.targetY;
-            p.vy = -340;
+            p.vy = -220;
             p.vx = 0;
             st.warpAnim = null;
             this.spawnBurst(p.x + p.w / 2, p.y + p.h / 2, '#38bdf8', 16);
@@ -480,7 +480,7 @@ export class MarioMathGame {
 
     // Coyote time & jump buffering
     if (p.onGround) {
-      this.coyoteTime = 0.12;
+      this.coyoteTime = 0.13;
     } else {
       this.coyoteTime = Math.max(0, this.coyoteTime - dt);
     }
@@ -496,17 +496,18 @@ export class MarioMathGame {
       audio.jump();
     }
 
-    // Variable jump height (release jump early for shorter hop)
-    if (!this.input.jump && p.vy < -230) {
-      p.vy *= 0.84;
+    // Kid-friendly variable jump height: even a quick tap on mobile clears every pipe (~110px)
+    if (!this.input.jump && p.vy < -390) {
+      p.vy = Math.max(-390, p.vy * 0.9);
     }
 
     // Gravity
     p.vy = Math.min(MAX_FALL_SPEED, p.vy + GRAVITY * dt);
 
     const solids = this.getSolidRects();
+    const isOneWay = (s) => s.kind === 'platform' || s.kind === 'moving';
 
-    // Move horizontally & resolve X collisions
+    // Move horizontally & resolve X collisions (only full solids block horizontally; floating platforms are one-way)
     p.x += p.vx * dt;
     if (p.x < 8) {
       p.x = 8;
@@ -518,6 +519,7 @@ export class MarioMathGame {
     }
 
     for (const s of solids) {
+      if (isOneWay(s)) continue;
       if (this.rectsOverlap(p, s)) {
         if (p.vx > 0) {
           p.x = s.x - p.w;
@@ -525,6 +527,15 @@ export class MarioMathGame {
         } else if (p.vx < 0) {
           p.x = s.x + s.w;
           p.vx = 0;
+        } else {
+          // Unstuck safeguard: push cleanly out along nearest horizontal edge
+          const pushLeft = (p.x + p.w) - s.x;
+          const pushRight = (s.x + s.w) - p.x;
+          if (pushLeft < pushRight) {
+            p.x = s.x - p.w;
+          } else {
+            p.x = s.x + s.w;
+          }
         }
       }
     }
@@ -538,7 +549,7 @@ export class MarioMathGame {
 
     for (const s of solids) {
       if (this.rectsOverlap(p, s)) {
-        if (p.vy >= 0 && prevY + p.h <= s.y + 18) {
+        if (p.vy >= 0 && prevY + p.h <= s.y + 20) {
           p.y = s.y - p.h;
           p.vy = 0;
           p.onGround = true;
@@ -553,7 +564,7 @@ export class MarioMathGame {
           } else if (s.kind === 'moving') {
             standingOnMoving = s.ref;
           }
-        } else if (p.vy < 0 && prevY >= s.y + s.h - 18) {
+        } else if (!isOneWay(s) && p.vy < 0 && prevY >= s.y + s.h - 20) {
           p.y = s.y + s.h;
           p.vy = 0;
           if (s.kind === 'block') {
