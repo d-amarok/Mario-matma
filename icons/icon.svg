@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="pipeBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#15803d"/>
+      <stop offset="25%" stop-color="#4ade80"/>
+      <stop offset="55%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#14532d"/>
+    </linearGradient>
+    <linearGradient id="goldBlock" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#eab308"/>
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="512" height="512" rx="108" fill="url(#sky)"/>
+  <!-- Clouds -->
+  <g fill="#ffffff" opacity="0.9">
+    <circle cx="110" cy="115" r="28"/>
+    <circle cx="140" cy="108" r="34"/>
+    <circle cx="172" cy="118" r="24"/>
+    <circle cx="385" cy="105" r="26"/>
+    <circle cx="415" cy="100" r="30"/>
+  </g>
+  <!-- Question Math Block -->
+  <rect x="176" y="72" width="160" height="142" rx="22" fill="url(#goldBlock)" stroke="#854d0e" stroke-width="12"/>
+  <circle cx="198" cy="94" r="7" fill="#854d0e"/>
+  <circle cx="314" cy="94" r="7" fill="#854d0e"/>
+  <circle cx="198" cy="192" r="7" fill="#854d0e"/>
+  <circle cx="314" cy="192" r="7" fill="#854d0e"/>
+  <text x="256" y="168" font-family="Arial Black, sans-serif" font-weight="900" font-size="86" text-anchor="middle" fill="#713f12">2+2</text>
+  <!-- Mario Pipe -->
+  <rect x="148" y="310" width="216" height="162" fill="url(#pipeBody)" stroke="#052e16" stroke-width="12"/>
+  <rect x="122" y="256" width="268" height="66" rx="14" fill="url(#pipeBody)" stroke="#052e16" stroke-width="12"/>
+  <!-- Red Mario Cap peeking out of pipe -->
+  <path d="M196 256 C196 205, 316 205, 316 256 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="10"/>
+  <rect x="266" y="236" width="66" height="20" rx="10" fill="#dc2626" stroke="#7f1d1d" stroke-width="8"/>
+  <circle cx="256" cy="232" r="18" fill="#ffffff"/>
+  <text x="256" y="240" font-family="Arial Black, sans-serif" font-weight="900" font-size="24" text-anchor="middle" fill="#dc2626">M</text>
+  <!-- Ground strip -->
+  <rect x="0" y="440" width="512" height="72" fill="#b45309"/>
+  <rect x="0" y="440" width="512" height="18" fill="#22c55e"/>
+</svg>

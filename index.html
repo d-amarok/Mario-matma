@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#e11d48">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mario Matma">
+  <meta name="description" content="Gra platformowa PWA inspirowana Super Mario Bros z zagadkami matematycznymi dla ośmiolatków.">
+  <title>Super Mario – Matematyka</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+
+    <!-- ==================== START SCREEN ==================== -->
+    <section id="screen-start" class="screen screen--active" aria-label="Ekran startowy">
+      <header class="top-bar">
+        <div class="brand-pill">
+          <span class="brand-badge">M</span>
+          <span class="brand-title">Mario Matma</span>
+        </div>
+        <div class="top-bar-actions">
+          <button id="btn-install-pwa" class="icon-btn icon-btn--accent hidden" type="button" title="Zainstaluj jako aplikację">
+            📲 <span class="btn-label">Instaluj</span>
+          </button>
+          <button id="btn-start-mute" class="icon-btn" type="button" aria-label="Dźwięk" title="Włącz / wyłącz dźwięk">🔊</button>
+          <button id="btn-start-settings" class="icon-btn" type="button" aria-label="Ustawienia AI" title="Ustawienia i Gemini AI">⚙️</button>
+        </div>
+      </header>
+
+      <main class="start-content">
+        <div class="hero-card">
+          <div class="hero-emblem" aria-hidden="true">
+            <div class="emblem-block">2+2</div>
+            <div class="emblem-pipe">
+              <div class="emblem-pipe-lip"></div>
+              <div class="emblem-pipe-body"></div>
+            </div>
+          </div>
+
+          <h1 class="hero-title">Super Mario<br><span class="hero-title--accent">Matematyka</span></h1>
+          <p class="hero-subtitle">
+            Biegaj po kanałach i rurach, skacz po blokach <strong>?</strong> i rozwiązuj zagadki dla 8-latka!
+          </p>
+
+          <div class="hero-ops-row" aria-label="Dostępne działania">
+            <span class="op-chip op-chip--add">+ Dodawanie</span>
+            <span class="op-chip op-chip--sub">− Odejmowanie</span>
+            <span class="op-chip op-chip--mul">× Mnożenie</span>
+            <span class="op-chip op-chip--div">÷ Dzielenie</span>
+          </div>
+
+          <div class="hero-cta-group">
+            <button id="btn-play-now" class="btn btn--primary btn--xl" type="button">
+              <span>▶ Graj teraz!</span>
+              <span id="start-continue-tag" class="cta-sub">Poziom 1</span>
+            </button>
+            <div class="hero-secondary-row">
+              <button id="btn-open-map" class="btn btn--secondary" type="button">🗺️ Poziomy</button>
+              <button id="btn-open-ai" class="btn btn--ghost" type="button">🤖 Gemini AI</button>
+            </div>
+          </div>
+
+          <div class="progress-summary-bar">
+            <span id="summary-stars">⭐ 0 / 21 gwiazdek</span>
+            <span id="summary-ai-status" class="status-pill status-pill--offline">Offline OK</span>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== LEVEL MAP SCREEN ==================== -->
+    <section id="screen-map" class="screen" aria-label="Mapa poziomów">
+      <header class="top-bar">
+        <button id="btn-map-back" class="icon-btn" type="button">◀ Start</button>
+        <h2 class="screen-heading">🗺️ Kanały i Poziomy</h2>
+        <button id="btn-map-settings" class="icon-btn" type="button" aria-label="Ustawienia">⚙️</button>
+      </header>
+
+      <main class="map-content">
+        <p class="map-intro">
+          Zacznij od prostego dodawania i przechodź kolejne rury — każdy poziom to nowe wyzwanie!
+        </p>
+        <div id="levels-grid" class="levels-grid"></div>
+      </main>
+    </section>
+
+    <!-- ==================== GAME SCREEN ==================== -->
+    <section id="screen-game" class="screen screen--game" aria-label="Ekran gry">
+      <!-- Top Mobile-First Flexbox HUD -->
+      <header class="hud-bar">
+        <div class="hud-left">
+          <button id="btn-game-map" class="hud-btn" type="button" title="Mapa poziomów">🗺️</button>
+          <div class="hud-level-pill">
+            <span id="hud-channel" class="hud-channel">Kanał 1-1</span>
+            <span id="hud-math-badge" class="hud-math-badge">+ do 20</span>
+          </div>
+        </div>
+
+        <div class="hud-stats">
+          <span id="hud-hearts" class="stat-pill stat-pill--hearts" aria-label="Serduszka">❤️❤️❤️</span>
+          <span id="hud-puzzles" class="stat-pill stat-pill--puzzles" aria-label="Zagadki">⭐ 0/5</span>
+          <span id="hud-score" class="stat-pill stat-pill--score" aria-label="Punkty">🪙 0</span>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-game-mute" class="hud-btn" type="button" aria-label="Dźwięk">🔊</button>
+          <button id="btn-game-restart" class="hud-btn" type="button" aria-label="Restart poziomu" title="Zacznij poziom od nowa">🔄</button>
+        </div>
+      </header>
+
+      <!-- Game Canvas Stage -->
+      <div class="game-stage">
+        <canvas id="game-canvas" aria-label="Plansza gry Super Mario Matematyka"></canvas>
+        <div id="game-banner" class="game-banner hidden" role="status" aria-live="polite"></div>
+      </div>
+
+      <!-- Mobile-First Flexbox Touch Controls -->
+      <footer class="controls-bar" aria-label="Sterowanie dotykowe">
+        <div class="controls-group controls-group--move">
+          <button id="ctrl-left" class="ctrl-btn ctrl-btn--dir" type="button" aria-label="W lewo">◀</button>
+          <button id="ctrl-right" class="ctrl-btn ctrl-btn--dir" type="button" aria-label="W prawo">▶</button>
+        </div>
+
+        <div class="controls-group controls-group--actions">
+          <button id="ctrl-pipe" class="ctrl-btn ctrl-btn--pipe" type="button" aria-label="Wejdź do rury">
+            <span class="ctrl-icon">⬇</span>
+            <span class="ctrl-text">RURA</span>
+          </button>
+          <button id="ctrl-jump" class="ctrl-btn ctrl-btn--jump" type="button" aria-label="Skok">
+            <span class="ctrl-icon">⬆</span>
+            <span class="ctrl-text">SKOK</span>
+          </button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== MATH PUZZLE MODAL ==================== -->
+    <div id="modal-math" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="math-modal-title">
+      <div class="modal-card modal-card--math">
+        <div class="modal-header">
+          <span id="math-modal-title" class="modal-badge">❓ Zagadka w rurze</span>
+          <span id="math-streak-pill" class="streak-pill hidden">🔥 Seria x2</span>
+        </div>
+
+        <div id="math-loading" class="math-loading hidden">
+          <div class="spinner"></div>
+          <p>Profesor Rurek szykuje zagadkę...</p>
+        </div>
+
+        <div id="math-body">
+          <p id="math-story" class="math-story hidden"></p>
+          <div id="math-equation" class="math-equation">7 + 5 = ?</div>
+          <div id="math-visual" class="math-visual hidden" aria-hidden="true"></div>
+
+          <div id="math-feedback" class="math-feedback hidden" role="status" aria-live="polite"></div>
+
+          <div id="math-options" class="math-options-grid"></div>
+
+          <div class="modal-actions modal-actions--math">
+            <button id="btn-math-hint" class="btn btn--hint" type="button">💡 Podpowiedź</button>
+            <span id="math-source-tag" class="source-tag">Tryb offline</span>
+          </div>
+          <div id="math-hint-box" class="hint-box hidden"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== LEVEL COMPLETE MODAL ==================== -->
+    <div id="modal-complete" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="complete-title">
+      <div class="modal-card modal-card--complete">
+        <div class="modal-header">
+          <h2 id="complete-title" class="modal-title">🏆 Poziom ukończony!</h2>
+          <span id="complete-channel" class="modal-badge">Kanał 1-1</span>
+        </div>
+
+        <div id="complete-stars" class="complete-stars" aria-label="Zdobyte gwiazdki">⭐⭐⭐</div>
+
+        <div class="complete-stats">
+          <div class="complete-stat">
+            <span class="complete-stat-label">Punkty</span>
+            <strong id="complete-score">0</strong>
+          </div>
+          <div class="complete-stat">
+            <span class="complete-stat-label">Zagadki</span>
+            <strong id="complete-puzzles">0/0</strong>
+          </div>
+          <div class="complete-stat">
+            <span class="complete-stat-label">Monety</span>
+            <strong id="complete-coins">0</strong>
+          </div>
+        </div>
+
+        <div id="complete-ai-praise" class="ai-praise-box hidden"></div>
+
+        <div class="modal-actions">
+          <button id="btn-complete-map" class="btn btn--secondary" type="button">🗺️ Mapa</button>
+          <button id="btn-complete-replay" class="btn btn--ghost" type="button">🔄 Jeszcze raz</button>
+          <button id="btn-complete-next" class="btn btn--primary" type="button">Następny ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SETTINGS & GEMINI AI MODAL ==================== -->
+    <div id="modal-settings" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-card modal-card--settings">
+        <div class="modal-header">
+          <h2 id="settings-title" class="modal-title">⚙️ Ustawienia i Gemini AI</h2>
+          <button id="btn-settings-close" class="icon-btn" type="button" aria-label="Zamknij">✕</button>
+        </div>
+
+        <div class="settings-body">
+          <div class="settings-section">
+            <div class="section-head">
+              <span class="section-title">🤖 Google Gemini API</span>
+              <span class="project-tag">Gemini Project Daniel</span>
+            </div>
+            <p class="section-desc">
+              Gra działa w 100% offline. Dodanie klucza Gemini odblokowuje podpowiedzi Profesora Rurka oraz opcjonalne zagadki z fabułą AI. Klucz zapisywany jest tylko lokalnie w Twojej przeglądarce (<code>localStorage</code>) i wysyłany nagłówkiem <code>Authorization: Bearer</code> / SDK <code>@google/genai</code>.
+            </p>
+
+            <label class="field-label" for="input-gemini-key">Klucz API (np. AQ....)</label>
+            <div class="input-row">
+              <input id="input-gemini-key" class="text-input" type="password" placeholder="Wklej klucz zaczynający się od AQ..." autocomplete="off" spellcheck="false">
+              <button id="btn-toggle-key" class="icon-btn" type="button" title="Pokaż / ukryj klucz">👁️</button>
+            </div>
+
+            <label class="field-label" for="input-gemini-model">Model Gemini</label>
+            <div class="input-row">
+              <input id="input-gemini-model" class="text-input" type="text" value="gemini-2.5-flash" autocomplete="off">
+            </div>
+
+            <div class="modal-actions settings-ai-actions">
+              <button id="btn-save-gemini" class="btn btn--primary" type="button">💾 Zapisz klucz</button>
+              <button id="btn-test-gemini" class="btn btn--secondary" type="button">🔌 Testuj połączenie</button>
+            </div>
+
+            <div id="gemini-test-result" class="test-result hidden" role="status" aria-live="polite"></div>
+
+            <label class="setting-row">
+              <span class="setting-text">
+                <strong>Zagadki z fabułą AI (Gemini)</strong>
+                <small>Co druga rura generuje wesołą historię z Mario</small>
+              </span>
+              <input id="toggle-ai-stories" class="switch-input" type="checkbox">
+            </label>
+          </div>
+
+          <div class="settings-section">
+            <div class="section-head">
+              <span class="section-title">🎮 Opcje Rodzica</span>
+            </div>
+
+            <label class="setting-row">
+              <span class="setting-text">
+                <strong>Odblokuj wszystkie 7 poziomów</strong>
+                <small>Pozwala od razu przejść do mnożenia lub dzielenia</small>
+              </span>
+              <input id="toggle-unlock-all" class="switch-input" type="checkbox">
+            </label>
+
+            <div class="modal-actions">
+              <button id="btn-reset-progress" class="btn btn--danger" type="button">🗑️ Resetuj postęp gry</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
